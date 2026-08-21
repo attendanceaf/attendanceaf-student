@@ -9,8 +9,9 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 
 const API_URL = 'https://attendanceaf.com';
 
-const NAVY   = '#0D1F3C';
-const GOLD   = '#C9A84C';
+const NAVY   = '#28466F';  // ME navy (backgrounds, buttons)
+const GOLD   = '#E06940';  // ME orange (accent, primary actions)
+const DARK   = '#23252D';  // near-black (body text, headings)
 const WHITE  = '#FFFFFF';
 const OFF    = '#F7F8FA';
 const BORDER = '#E2E6EE';
@@ -69,7 +70,7 @@ export default function App() {
 
   if (loading) return (
     <View style={s.splash}>
-      <Text style={s.splashTitle}>Attendance<Text style={{ color: GOLD }}>AF</Text></Text>
+      <Text style={s.splashTitle}>Attendance</Text>
       <ActivityIndicator color={GOLD} style={{ marginTop: 24 }} />
     </View>
   );
@@ -119,7 +120,7 @@ function LoginScreen({ setToken, setStudent, setScreen }) {
       <StatusBar barStyle="light-content" />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={s.authInner}>
         <View style={s.authCard}>
-          <Text style={s.wordmark}><Text style={{ color: NAVY }}>A</Text><Text style={{ color: GOLD }}>AF</Text></Text>
+          <Text style={s.wordmark}>Attendance</Text>
           <Text style={s.tagline}>ACCOUNTABILITY FOCUSED ATTENDANCE</Text>
           <Text style={s.authTitle}>STUDENT SIGN IN</Text>
           {!!error && <View style={s.errorBox}><Text style={s.errorText}>{error}</Text></View>}
@@ -135,7 +136,7 @@ function LoginScreen({ setToken, setStudent, setScreen }) {
               placeholder="••••••••" placeholderTextColor={FAINT} secureTextEntry />
           </View>
           <TouchableOpacity style={s.btnPrimary} onPress={login} disabled={loading}>
-            {loading ? <ActivityIndicator color={NAVY} /> : <Text style={s.btnPrimaryText}>Sign In</Text>}
+            {loading ? <ActivityIndicator color={WHITE} /> : <Text style={s.btnPrimaryText}>Sign In</Text>}
           </TouchableOpacity>
           <TouchableOpacity onPress={() => setShowForgot(!showForgot)} style={{ alignItems: 'center', marginTop: 8 }}>
             <Text style={{ fontSize: 12, color: FAINT }}>Forgot password?</Text>
@@ -147,7 +148,7 @@ function LoginScreen({ setToken, setStudent, setScreen }) {
                 placeholder="you@university.edu" placeholderTextColor={FAINT}
                 keyboardType="email-address" autoCapitalize="none" autoCorrect={false} />
               <TouchableOpacity style={[s.btnPrimary, { marginTop: 0 }]} onPress={forgotPassword} disabled={forgotLoading}>
-                {forgotLoading ? <ActivityIndicator color={NAVY} /> : <Text style={s.btnPrimaryText}>Send Reset Link</Text>}
+                {forgotLoading ? <ActivityIndicator color={WHITE} /> : <Text style={s.btnPrimaryText}>Send Reset Link</Text>}
               </TouchableOpacity>
               {!!forgotMsg && <Text style={{ fontSize: 12, color: GREEN, marginTop: 8, textAlign: 'center' }}>{forgotMsg}</Text>}
             </View>
@@ -190,7 +191,7 @@ function RegisterScreen({ setToken, setStudent, setScreen }) {
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={s.authInner}>
         <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}>
           <View style={s.authCard}>
-            <Text style={s.wordmark}><Text style={{ color: NAVY }}>A</Text><Text style={{ color: GOLD }}>AF</Text></Text>
+            <Text style={s.wordmark}>Attendance</Text>
             <Text style={s.tagline}>ACCOUNTABILITY FOCUSED ATTENDANCE</Text>
             <Text style={s.authTitle}>CREATE ACCOUNT</Text>
             {!!error && <View style={s.errorBox}><Text style={s.errorText}>{error}</Text></View>}
@@ -218,7 +219,7 @@ function RegisterScreen({ setToken, setStudent, setScreen }) {
                 placeholder="••••••••" placeholderTextColor={FAINT} secureTextEntry />
             </View>
             <TouchableOpacity style={s.btnPrimary} onPress={register} disabled={loading}>
-              {loading ? <ActivityIndicator color={NAVY} /> : <Text style={s.btnPrimaryText}>Create Account</Text>}
+              {loading ? <ActivityIndicator color={WHITE} /> : <Text style={s.btnPrimaryText}>Create Account</Text>}
             </TouchableOpacity>
             <TouchableOpacity onPress={() => setScreen('login')} style={s.switchRow}>
               <Text style={s.switchText}>Already have an account? <Text style={{ color: GOLD, fontWeight: '600' }}>Sign in</Text></Text>
@@ -335,7 +336,7 @@ function HomeScreen({ token, student, setScreen, signOut }) {
 
       {/* NAV */}
       <View style={s.nav}>
-        <Text style={s.navLogo}><Text style={{ color: '#FFFFFF' }}>A</Text><Text style={{ color: '#C9A84C' }}>AF</Text></Text>
+        <Text style={s.navLogo}>Attendance</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <View style={s.avatar}><Text style={s.avatarText}>{initials(student?.name)}</Text></View>
           <TouchableOpacity onPress={signOut} style={s.signOutBtn}>
@@ -346,13 +347,13 @@ function HomeScreen({ token, student, setScreen, signOut }) {
 
       <ScrollView
         contentContainerStyle={{ padding: 16, gap: 16 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor='#0D1F3C' />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={NAVY} />}
       >
 
         {/* CHECK IN HERO */}
         {loading ? (
           <View style={[s.card, { alignItems: 'center', padding: 48 }]}>
-            <ActivityIndicator color={NAVY} />
+            <ActivityIndicator color={DARK} />
           </View>
         ) : activeSession ? (
           checkedIn ? (
@@ -458,7 +459,7 @@ function HomeScreen({ token, student, setScreen, signOut }) {
                   </View>
                   <View style={s.courseStatItem}>
                     <Text style={s.statLabel}>RATE</Text>
-                    <Text style={[s.courseStatValue, { color: GOLD }]}>{rate != null ? rate + '%' : '—'}</Text>
+                    <Text style={s.courseStatValue}>{rate != null ? rate + '%' : '—'}</Text>
                   </View>
                 </View>
                 <View style={{ marginTop: 12, borderTopWidth: 1, borderTopColor: BORDER, paddingTop: 10 }}>
@@ -512,7 +513,7 @@ function CheckinScreen({ token, setScreen }) {
   if (!permission.granted) {
     return (
       <SafeAreaView style={[s.splash, { backgroundColor: NAVY }]}>
-        <Text style={[s.wordmark, { marginBottom: 16 }]}>Attendance<Text style={{ color: GOLD }}>AF</Text></Text>
+        <Text style={[s.wordmark, { marginBottom: 16, color: WHITE }]}>Attendance</Text>
         <Text style={{ color: WHITE, fontSize: 15, textAlign: 'center', marginBottom: 24, paddingHorizontal: 32 }}>
           Camera access is needed to scan the QR code.
         </Text>
@@ -600,12 +601,12 @@ const s = StyleSheet.create({
   authBg: { flex: 1, backgroundColor: NAVY },
   authInner: { flex: 1, justifyContent: 'center', padding: 24 },
   authCard: { backgroundColor: WHITE, borderRadius: 16, padding: 32 },
-  wordmark: { fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif', fontSize: 28, fontWeight: '700', color: NAVY, textAlign: 'center' },
+  wordmark: { fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif', fontSize: 28, fontWeight: '700', color: DARK, textAlign: 'center' },
   tagline: { fontSize: 10, letterSpacing: 2, color: FAINT, textAlign: 'center', marginTop: 4, marginBottom: 28 },
-  authTitle: { fontSize: 11, fontWeight: '600', letterSpacing: 1.5, color: GOLD, textAlign: 'center', marginBottom: 20 },
+  authTitle: { fontSize: 11, fontWeight: '600', letterSpacing: 1.5, color: NAVY, textAlign: 'center', marginBottom: 20 },
   formGroup: { marginBottom: 14 },
   label: { fontSize: 10, fontWeight: '600', letterSpacing: 1, color: MID, marginBottom: 6 },
-  input: { backgroundColor: OFF, borderWidth: 1.5, borderColor: BORDER, borderRadius: 8, padding: 12, fontSize: 14, color: NAVY, marginBottom: 0 },
+  input: { backgroundColor: OFF, borderWidth: 1.5, borderColor: BORDER, borderRadius: 8, padding: 12, fontSize: 14, color: DARK, marginBottom: 0 },
   hint: { fontSize: 11, color: FAINT, marginTop: 4 },
   btnPrimary: { backgroundColor: NAVY, borderRadius: 8, padding: 14, alignItems: 'center', marginTop: 8 },
   btnPrimaryText: { color: WHITE, fontSize: 15, fontWeight: '700' },
@@ -618,7 +619,7 @@ const s = StyleSheet.create({
   nav: { backgroundColor: NAVY, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12 },
   navLogo: { fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif', fontSize: 20, fontWeight: '700', color: WHITE },
   avatar: { width: 32, height: 32, borderRadius: 16, backgroundColor: GOLD, alignItems: 'center', justifyContent: 'center' },
-  avatarText: { color: NAVY, fontSize: 12, fontWeight: '700' },
+  avatarText: { color: DARK, fontSize: 12, fontWeight: '700' },
   signOutBtn: { borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 5 },
   signOutText: { color: 'rgba(255,255,255,0.7)', fontSize: 12, fontWeight: '500' },
 
@@ -627,19 +628,19 @@ const s = StyleSheet.create({
   sectionLabel: { fontSize: 10, fontWeight: '600', letterSpacing: 2, color: FAINT, marginBottom: 14 },
 
   // Idle
-  idleTitle: { fontSize: 20, fontWeight: '700', color: NAVY, marginBottom: 6 },
+  idleTitle: { fontSize: 20, fontWeight: '700', color: DARK, marginBottom: 6 },
   idleSub: { fontSize: 14, color: FAINT, marginBottom: 16 },
   pollingRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   pollingDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: FAINT },
   pollingText: { fontSize: 12, color: FAINT },
 
   // Active session
-  activeBadge: { backgroundColor: '#FEF3C7', borderWidth: 1, borderColor: 'rgba(201,168,76,0.3)', borderRadius: 100, paddingHorizontal: 14, paddingVertical: 5, marginBottom: 16 },
+  activeBadge: { backgroundColor: '#FEF3C7', borderWidth: 1, borderColor: 'rgba(224,105,64,0.3)', borderRadius: 100, paddingHorizontal: 14, paddingVertical: 5, marginBottom: 16 },
   activeBadgeText: { color: '#92400E', fontSize: 12, fontWeight: '600', letterSpacing: 1 },
-  activeTitle: { fontSize: 20, fontWeight: '700', color: NAVY, marginBottom: 6 },
+  activeTitle: { fontSize: 20, fontWeight: '700', color: DARK, marginBottom: 6 },
   activeSub: { fontSize: 14, color: FAINT, marginBottom: 24, textAlign: 'center' },
   checkinBtn: { backgroundColor: GOLD, borderRadius: 12, paddingVertical: 16, paddingHorizontal: 32, alignItems: 'center', width: '100%' },
-  checkinBtnText: { color: NAVY, fontSize: 17, fontWeight: '700' },
+  checkinBtnText: { color: WHITE, fontSize: 17, fontWeight: '700' },
 
   // Checked in
   checkedRing: { width: 100, height: 100, borderRadius: 50, backgroundColor: GBKG, borderWidth: 2, borderColor: 'rgba(46,125,82,0.4)', alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
@@ -649,24 +650,24 @@ const s = StyleSheet.create({
   // Join
   joinRow: { flexDirection: 'row', gap: 10, alignItems: 'center' },
   joinBtn: { backgroundColor: GOLD, borderRadius: 8, paddingVertical: 12, paddingHorizontal: 20 },
-  joinBtnText: { color: NAVY, fontWeight: '700', fontSize: 14 },
+  joinBtnText: { color: WHITE, fontWeight: '700', fontSize: 14 },
 
   // Stats
   statsRow: { flexDirection: 'row', gap: 10 },
   statCard: { backgroundColor: WHITE, borderRadius: 12, padding: 10, borderWidth: 1, borderColor: BORDER },
   statLabel: { fontSize: 8, fontWeight: '600', letterSpacing: 0.5, color: FAINT, marginBottom: 6 },
-  statValue: { fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif', fontSize: 14, fontWeight: '700', color: NAVY },
+  statValue: { fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif', fontSize: 14, fontWeight: '700', color: DARK },
 
   // History
-  historyGroupTitle: { fontSize: 13, fontWeight: '700', color: NAVY, marginBottom: 8, paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: BORDER },
-  courseCardTitle: { fontSize: 15, fontWeight: '700', color: NAVY, marginBottom: 2 },
+  historyGroupTitle: { fontSize: 13, fontWeight: '700', color: DARK, marginBottom: 8, paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: BORDER },
+  courseCardTitle: { fontSize: 15, fontWeight: '700', color: DARK, marginBottom: 2 },
   courseCardSub: { fontSize: 12, color: FAINT, marginBottom: 12 },
   courseStatsRow: { flexDirection: 'row', gap: 8, marginBottom: 4 },
   courseStatItem: { flex: 1, backgroundColor: OFF, borderRadius: 8, padding: 10, alignItems: 'center' },
-  courseStatValue: { fontSize: 18, fontWeight: '700', color: NAVY, marginTop: 4 },
+  courseStatValue: { fontSize: 18, fontWeight: '700', color: DARK, marginTop: 4 },
   historyRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10 },
   historyBorder: { borderBottomWidth: 1, borderBottomColor: BORDER },
-  historyCourse: { fontSize: 14, fontWeight: '500', color: NAVY },
+  historyCourse: { fontSize: 14, fontWeight: '500', color: DARK },
   historyDate: { fontSize: 12, color: FAINT, marginTop: 2 },
   badge: { borderRadius: 100, paddingHorizontal: 12, paddingVertical: 4 },
   badgePresent: { backgroundColor: GBKG },
